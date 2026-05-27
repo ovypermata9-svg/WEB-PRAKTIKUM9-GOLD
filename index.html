@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promosi Kesehatan - Politeknik Negeri Jember</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css-awesome.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Poppins',Arial,Helvetica,sans-serif;
+  background:#0B1120;
+  color:#E2E8F0;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+#mainContent{transition:filter .4s ease,opacity .4s ease}
+#mainContent.locked-blur{filter:blur(12px) brightness(.5);pointer-events:none;user-select:none;opacity:.4}
+
+/* ===== AURORA BACKGROUND ===== */
+.aurora-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora-bg canvas{width:100%;height:100%}
+
+/* ===== FLOATING PARTICLES ===== */
+.bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-particles .particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(100vh) scale(0) rotate(0deg)}
+  10%{opacity:1}
+  90%{opacity:.8}
+  100%{opacity:0;transform:translateY(-10vh) scale(1) rotate(360deg)}
+}
+
+/* ===== GLOW ORBS ===== */
+.glow-orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:orbFloat 15s ease-in-out infinite alternate}
+.glow-orb.orb1{width:500px;height:500px;background:rgba(56,189,248,.08);top:-150px;left:-150px}
+.glow-orb.orb2{width:450px;height:450px;background:rgba(139,92,246,.07);bottom:-120px;right:-120px;animation-delay:-5s}
+.glow-orb.orb3{width:350px;height:350px;background:rgba(16,185,129,.06);top:40%;left:60%;animation-delay:-10s}
+.glow-orb.orb4{width:300px;height:300px;background:rgba(251,191,36,.05);top:70%;left:20%;animation-delay:-3s}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(60px,-40px) scale(1.15)}
+  66%{transform:translate(-30px,50px) scale(.9)}
+  100%{transform:translate(40px,-20px) scale(1.05)}
+}
+
+/* ===== GRID OVERLAY ===== */
+.grid-overlay{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(56,189,248,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,black 20%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,black 20%,transparent 70%);
+}
+
+/* ===== TOP BANNER ===== */
+.top-banner{
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6,#EC4899,#0EA5E9);
+  background-size:300% 300%;
+  animation:bannerGradient 8s ease infinite;
+  padding:12px 20px;
+  text-align:center;
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1px;
+  position:relative;
+  overflow:hidden;
+  z-index:10;
+}
+.top-banner::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.top-banner::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes bannerGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.top-banner h1{font-size:13px;font-weight:700;position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  background:rgba(11,17,32,.8);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(56,189,248,.1);
+  display:flex;align-items:center;
+  padding:0 20px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 4px 30px rgba(0,0,0,.3);
+}
+
+.nav-logo-link{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;padding:10px 20px 10px 0;
+  margin-right:10px;border-right:1px solid rgba(56,189,248,.15);
+  transition:all .3s;
+}
+.nav-logo-link:hover{filter:brightness(1.2)}
+.nav-logo-link::after{display:none}
+
+.nav-logo-img{
+  height:44px;width:44px;object-fit:cover;border-radius:50%;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  box-shadow:0 0 20px rgba(14,165,233,.3);
+  flex-shrink:0;padding:2px;
+  animation:logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse{
+  0%,100%{box-shadow:0 0 20px rgba(14,165,233,.3)}
+  50%{box-shadow:0 0 30px rgba(14,165,233,.5),0 0 60px rgba(139,92,246,.2)}
+}
+
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.2}
+.logo-main{font-weight:800;font-size:18px;background:linear-gradient(135deg,#38BDF8,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:10px;color:#64748B;letter-spacing:.3px;text-transform:uppercase;font-weight:500}
+
+.navbar a,.navbar .nav-btn{
+  font-size:14px;color:#94A3B8;text-align:center;
+  padding:15px 18px;text-decoration:none;background:none;border:none;
+  font-family:inherit;cursor:pointer;transition:all .3s;position:relative;
+}
+.navbar a::after,.navbar .nav-btn::after{
+  content:'';position:absolute;bottom:8px;left:50%;width:0;height:2px;
+  background:linear-gradient(90deg,#0EA5E9,#8B5CF6);
+  border-radius:2px;transition:all .3s;transform:translateX(-50%);
+}
+.navbar a:hover::after,.navbar .nav-btn:hover::after,.dropdown:hover .dropbtn::after{width:60%}
+.navbar a:hover,.navbar .nav-btn:hover,.dropdown:hover .dropbtn{color:#38BDF8;background:rgba(14,165,233,.05)}
+
+.dropdown{position:relative}
+.dropdown .dropbtn{font-size:14px;color:#94A3B8;padding:15px 18px;background-color:inherit;border:none;outline:none;font-family:inherit;cursor:pointer;transition:all .3s;position:relative}
+.dropdown-content{
+  display:none;position:absolute;
+  background:rgba(11,17,32,.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(56,189,248,.15);
+  min-width:300px;max-height:440px;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:16px;overflow:hidden;z-index:200;
+  animation:dropIn .3s ease;
+}
+@keyframes dropIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.dropdown-content a{
+  float:none;color:#94A3B8;padding:13px 20px;text-decoration:none;display:block;
+  text-align:left;font-size:13px;transition:all .2s;
+  border-bottom:1px solid rgba(56,189,248,.05);
+}
+.dropdown-content a:last-child{border-bottom:none}
+.dropdown-content a:hover{background:rgba(14,165,233,.1);color:#38BDF8;padding-left:28px}
+.dropdown-content a i{margin-right:8px;color:#0EA5E9;width:18px;text-align:center}
+.dropdown:hover .dropdown-content{display:block}
+.nav-spacer{flex:1}
+
+.nav-user{display:flex;align-items:center;gap:8px;color:#38BDF8;font-size:14px;padding:8px 14px;cursor:pointer;border-radius:30px;transition:background .25s}
+.nav-user:hover{background:rgba(14,165,233,.1)}
+.nav-user i{font-size:20px}
+
+/* ===== HERO SECTION ===== */
+.hero-section{
+  position:relative;z-index:1;
+  min-height:85vh;display:flex;align-items:center;
+  padding:60px 20px 40px;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+
+.hero-text-side{position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);
+  padding:8px 18px;border-radius:50px;font-size:12px;font-weight:600;
+  color:#38BDF8;margin-bottom:24px;
+  animation:fadeInUp .8s ease .2s both;
+}
+.hero-badge .pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:#10B981;
+  animation:pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+
+.hero-title{
+  font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.1;
+  margin-bottom:20px;color:#F8FAFC;
+  animation:fadeInUp .8s ease .4s both;
+}
+.hero-title .gradient-text{
+  background:linear-gradient(135deg,#38BDF8,#8B5CF6,#EC4899,#38BDF8);
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradientText 6s ease infinite;
+}
+@keyframes gradientText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.hero-subtitle{
+  font-size:16px;color:#94A3B8;line-height:1.8;margin-bottom:36px;
+  max-width:520px;
+  animation:fadeInUp .8s ease .6s both;
+}
+
+.hero-buttons{
+  display:flex;gap:16px;flex-wrap:wrap;
+  animation:fadeInUp .8s ease .8s both;
+}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;border-radius:14px;font-family:inherit;
+  font-size:15px;font-weight:700;cursor:pointer;transition:all .4s;
+  text-decoration:none;border:none;position:relative;overflow:hidden;
+}
+.btn-hero.primary{
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  color:#fff;box-shadow:0 8px 30px rgba(14,165,233,.3);
+}
+.btn-hero.primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(14,165,233,.4)}
+.btn-hero.primary::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  transition:left .5s;
+}
+.btn-hero.primary:hover::before{left:100%}
+.btn-hero.secondary{
+  background:rgba(255,255,255,.05);border:1px solid rgba(56,189,248,.2);
+  color:#38BDF8;
+}
+.btn-hero.secondary:hover{background:rgba(56,189,248,.1);transform:translateY(-3px);border-color:rgba(56,189,248,.4)}
+
+.hero-stats-inline{
+  display:flex;gap:32px;margin-top:40px;
+  animation:fadeInUp .8s ease 1s both;
+}
+.hero-stat-item{text-align:left}
+.hero-stat-num{font-size:28px;font-weight:800;background:linear-gradient(135deg,#38BDF8,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat-label{font-size:12px;color:#64748B;font-weight:500;margin-top:2px}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Hero Image Side */
+.hero-image-side{
+  position:relative;z-index:2;
+  animation:fadeInRight 1s ease .5s both;
+}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+
+.slideshow-container{
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 80px rgba(14,165,233,.1);
+  position:relative;background:#1E293B;
+  border:1px solid rgba(56,189,248,.1);
+}
+.slideshow-container::before{
+  content:'';position:absolute;inset:-2px;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6,#EC4899,#0EA5E9);
+  background-size:300% 300%;animation:borderGlow 4s ease infinite;
+  border-radius:26px;z-index:-1;
+}
+@keyframes borderGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.mySlides{
+  display:none;justify-content:center;align-items:center;
+  min-height:360px;overflow:hidden;position:relative;
+}
+.mySlides img{width:100%;max-height:460px;object-fit:cover;transition:transform .8s ease}
+.mySlides:hover img{transform:scale(1.05)}
+.mySlides .slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(11,17,32,.6) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+.dot-container{text-align:center;padding:18px 0;background:rgba(11,17,32,.5)}
+.dot{
+  height:10px;width:10px;margin:0 5px;
+  background:rgba(148,163,184,.3);border-radius:50%;display:inline-block;
+  transition:all .3s;cursor:pointer;border:none;
+}
+.dot:hover{background:rgba(56,189,248,.5);transform:scale(1.3)}
+.dot.active{
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  box-shadow:0 0 16px rgba(14,165,233,.4);transform:scale(1.3);
+  width:28px;border-radius:5px;
+}
+
+/* ===== FLOATING ELEMENTS ===== */
+.floating-elements{position:absolute;inset:0;pointer-events:none;z-index:1}
+.float-icon{
+  position:absolute;font-size:24px;opacity:.15;
+  animation:floatIcon 8s ease-in-out infinite;
+}
+.float-icon:nth-child(1){top:10%;left:5%;animation-delay:0s;color:#38BDF8}
+.float-icon:nth-child(2){top:20%;right:8%;animation-delay:-2s;color:#A78BFA}
+.float-icon:nth-child(3){bottom:30%;left:8%;animation-delay:-4s;color:#10B981}
+.float-icon:nth-child(4){bottom:15%;right:5%;animation-delay:-6s;color:#F59E0B}
+.float-icon:nth-child(5){top:50%;left:50%;animation-delay:-3s;color:#EC4899}
+@keyframes floatIcon{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-20px) rotate(10deg)}
+  50%{transform:translateY(-10px) rotate(-5deg)}
+  75%{transform:translateY(-25px) rotate(5deg)}
+}
+
+/* ===== PURPOSE SECTION ===== */
+.purpose-section{
+  padding:80px 20px;position:relative;z-index:1;
+}
+.purpose-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;
+}
+.purpose-card{
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(56,189,248,.08);
+  border-radius:20px;padding:32px;
+  transition:all .5s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(40px);
+}
+.purpose-card.revealed{opacity:1;transform:translateY(0)}
+.purpose-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.purpose-card:hover::before{opacity:1}
+.purpose-card:hover{
+  border-color:rgba(56,189,248,.2);
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(0,0,0,.3),0 0 40px rgba(14,165,233,.05);
+  background:rgba(255,255,255,.05);
+}
+.purpose-card .icon-wrap{
+  width:56px;height:56px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;position:relative;
+}
+.purpose-card .icon-wrap::after{
+  content:'';position:absolute;inset:-4px;border-radius:20px;
+  background:inherit;filter:blur(16px);opacity:.3;z-index:-1;
+}
+.purpose-card:nth-child(1) .icon-wrap{background:linear-gradient(135deg,#0EA5E9,#0284C7);color:#fff}
+.purpose-card:nth-child(2) .icon-wrap{background:linear-gradient(135deg,#8B5CF6,#7C3AED);color:#fff}
+.purpose-card:nth-child(3) .icon-wrap{background:linear-gradient(135deg,#10B981,#059669);color:#fff}
+.purpose-card h3{color:#F1F5F9;font-size:18px;font-weight:700;margin-bottom:10px}
+.purpose-card p{color:#94A3B8;font-size:14px;line-height:1.8}
+
+/* ===== STATS BAR ===== */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;max-width:1100px;margin:0 auto 60px;padding:0 20px;
+  position:relative;z-index:1;
+}
+.stat-card{
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(56,189,248,.08);
+  border-radius:20px;padding:28px 20px;text-align:center;
+  transition:all .5s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,var(--glow) 0%,transparent 70%);
+  opacity:0;transition:opacity .4s;
+}
+.stat-card:nth-child(1){--glow:rgba(14,165,233,.08)}
+.stat-card:nth-child(2){--glow:rgba(139,92,246,.08)}
+.stat-card:nth-child(3){--glow:rgba(16,185,129,.08)}
+.stat-card:nth-child(4){--glow:rgba(245,158,11,.08)}
+.stat-card:hover::before{opacity:1}
+.stat-card:hover{
+  border-color:rgba(56,189,248,.2);transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.stat-icon{
+  width:56px;height:56px;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:14px;font-size:22px;color:#fff;
+  box-shadow:0 8px 24px rgba(14,165,233,.2);
+}
+.stat-card:nth-child(2) .stat-icon{background:linear-gradient(135deg,#8B5CF6,#EC4899)}
+.stat-card:nth-child(3) .stat-icon{background:linear-gradient(135deg,#10B981,#0EA5E9)}
+.stat-card:nth-child(4) .stat-icon{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+.stat-number{
+  font-size:36px;font-weight:800;line-height:1.2;
+  background:linear-gradient(135deg,#F8FAFC,#94A3B8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:13px;color:#64748B;margin-top:4px;font-weight:500}
+
+/* ===== SECTION HEADING ===== */
+.section-heading{
+  text-align:center;margin-bottom:50px;
+  opacity:0;transform:translateY(30px);
+  transition:all .6s ease;
+}
+.section-heading.revealed{opacity:1;transform:translateY(0)}
+.section-heading .overline{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:#0EA5E9;margin-bottom:12px;
+}
+.section-heading .overline::before,.section-heading .overline::after{
+  content:'';width:30px;height:1px;background:linear-gradient(90deg,transparent,#0EA5E9);
+}
+.section-heading .overline::after{background:linear-gradient(90deg,#0EA5E9,transparent)}
+.section-heading h2{
+  font-size:clamp(28px,4vw,40px);font-weight:800;color:#F1F5F9;
+  margin-bottom:12px;
+}
+.section-heading h2 .emoji{font-style:normal}
+.section-heading p{color:#64748B;font-size:15px;max-width:650px;margin:0 auto;line-height:1.7}
+
+/* ===== PENYAKIT SECTION ===== */
+.penyakit-section{padding:80px 20px;position:relative;z-index:1}
+
+.penyakit-grid{
+  display:flex;flex-direction:column;gap:32px;
+  max-width:900px;margin:0 auto;
+}
+
+.penyakit-card{
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-radius:24px;overflow:hidden;
+  border:1px solid rgba(56,189,248,.08);
+  transition:all .5s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:row;scroll-margin-top:80px;
+  position:relative;opacity:0;transform:translateY(40px);
+}
+.penyakit-card.revealed{opacity:1;transform:translateY(0)}
+.penyakit-card:nth-child(even){flex-direction:row-reverse}
+.penyakit-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(56,189,248,.25);
+  box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 60px rgba(14,165,233,.05);
+}
+
+.penyakit-card-img-wrap{
+  width:45%;min-height:280px;position:relative;overflow:hidden;flex-shrink:0;
+}
+.penyakit-card-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s ease,filter .5s;
+  filter:brightness(.7) saturate(1.2);
+}
+.penyakit-card:hover .penyakit-card-img{transform:scale(1.1);filter:brightness(.85) saturate(1.2)}
+.penyakit-card-img-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(14,165,233,.1),rgba(139,92,246,.05));
+  pointer-events:none;
+}
+.penyakit-card-img-wrap .img-number{
+  position:absolute;bottom:16px;left:16px;z-index:2;
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:#fff;
+  box-shadow:0 4px 20px rgba(14,165,233,.3);
+}
+
+.penyakit-card-body{
+  padding:32px;flex:1;display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+.penyakit-card-body h3{
+  color:#F1F5F9;font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.3;
+}
+.penyakit-card-body p{
+  color:#94A3B8;font-size:14px;line-height:1.8;
+}
+.penyakit-card-body p a{
+  color:#38BDF8;text-decoration:none;font-weight:600;transition:all .2s;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.penyakit-card-body p a:hover{color:#0EA5E9;text-decoration:underline}
+.penyakit-card-body p a::after{content:'→';transition:transform .2s}
+.penyakit-card-body p a:hover::after{transform:translateX(4px)}
+
+/* ===== TABEL SECTION ===== */
+.tabel-section{padding:80px 20px;position:relative;z-index:1}
+
+.table-wrapper{
+  max-width:1000px;margin:0 auto;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(56,189,248,.1);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  opacity:0;transform:translateY(40px);
+  transition:all .6s cubic-bezier(.22,1,.36,1);
+  background:rgba(255,255,255,.03);backdrop-filter:blur(16px);
+}
+.table-wrapper.revealed{opacity:1;transform:translateY(0)}
+table{width:100%;border-collapse:collapse}
+th{
+  background:linear-gradient(135deg,rgba(14,165,233,.15),rgba(139,92,246,.15));
+  color:#38BDF8;padding:18px 24px;text-align:left;
+  font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px;
+  border-bottom:1px solid rgba(56,189,248,.15);
+}
+td{
+  padding:16px 24px;color:#CBD5E1;font-size:14px;
+  border-bottom:1px solid rgba(56,189,248,.05);
+  transition:all .3s;
+}
+tbody tr:hover td{background:rgba(14,165,233,.05);color:#F1F5F9}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{
+  font-weight:700;width:60px;text-align:center;
+  color:#0EA5E9;
+}
+td:nth-child(2){font-weight:600;color:#F1F5F9}
+td:nth-child(3){color:#94A3B8}
+
+/* ===== PAKAR SECTION ===== */
+.pakar-section{padding:80px 20px;position:relative;z-index:1}
+
+.pakar-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:24px;
+  max-width:1200px;margin:0 auto;
+}
+.pakar-col{flex:1 1 200px;max-width:220px}
+.pakar-card{
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(56,189,248,.08);
+  border-radius:24px;padding:32px 18px;text-align:center;
+  transition:all .5s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(30px);
+}
+.pakar-card.revealed{opacity:1;transform:translateY(0)}
+.pakar-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#0EA5E9,#8B5CF6);opacity:0;transition:opacity .3s;
+}
+.pakar-card:hover::before{opacity:1}
+.pakar-card:hover{
+  transform:translateY(-12px);
+  border-color:rgba(56,189,248,.25);
+  box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 40px rgba(14,165,233,.05);
+}
+.pakar-avatar{
+  width:72px;height:72px;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;font-size:22px;color:#fff;font-weight:700;
+  box-shadow:0 8px 30px rgba(14,165,233,.25);
+  border:3px solid rgba(14,165,233,.2);
+  position:relative;
+}
+.pakar-avatar::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:2px dashed rgba(56,189,248,.15);
+  animation:spinSlow 20s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.pakar-card h3{color:#F1F5F9;font-size:12px;margin-bottom:4px;font-weight:700;letter-spacing:.5px}
+.pakar-card p{color:#64748B;font-size:12px;margin-bottom:18px;font-weight:500}
+.pakar-card a{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  padding:8px 20px;border-radius:25px;font-size:12px;font-weight:600;
+  transition:all .3s;box-shadow:0 4px 15px rgba(14,165,233,.2);
+}
+.pakar-card a:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(14,165,233,.3)}
+
+/* ===== CTA SECTION ===== */
+.cta-section{
+  padding:80px 20px;position:relative;z-index:1;
+}
+.cta-box{
+  max-width:800px;margin:0 auto;text-align:center;
+  background:linear-gradient(135deg,rgba(14,165,233,.1),rgba(139,92,246,.1));
+  border:1px solid rgba(56,189,248,.15);
+  border-radius:28px;padding:60px 40px;
+  position:relative;overflow:hidden;
+}
+.cta-box::before{
+  content:'';position:absolute;top:-50%;right:-30%;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(14,165,233,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-box::after{
+  content:'';position:absolute;bottom:-50%;left:-20%;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(139,92,246,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-box h2{
+  font-size:clamp(24px,3vw,36px);font-weight:800;color:#F1F5F9;
+  margin-bottom:16px;position:relative;z-index:1;
+}
+.cta-box p{color:#94A3B8;font-size:15px;margin-bottom:30px;line-height:1.7;position:relative;z-index:1}
+.cta-box .btn-hero{position:relative;z-index:1}
+
+/* ===== FOOTER ===== */
+footer{
+  position:relative;z-index:1;
+  background:linear-gradient(180deg,#0B1120,#060A14);
+  border-top:1px solid rgba(56,189,248,.08);
+  color:#64748B;padding:0;
+  overflow:hidden;
+}
+.footer-wave{
+  display:block;width:100%;height:auto;
+  margin-bottom:-2px;
+}
+.footer-content{
+  padding:40px 20px 30px;text-align:center;
+}
+.footer-logo-row{
+  display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px;
+}
+.footer-logo-img{
+  width:60px;height:60px;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(56,189,248,.2);
+  box-shadow:0 0 30px rgba(14,165,233,.15);
+}
+.footer-brand{text-align:left}
+.footer-brand .f-name{
+  font-size:20px;font-weight:800;
+  background:linear-gradient(135deg,#38BDF8,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.footer-brand .f-sub{font-size:11px;color:#475569;letter-spacing:.5px}
+.footer-links{
+  display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.footer-links a{
+  color:#64748B;text-decoration:none;font-size:13px;transition:all .2s;
+}
+.footer-links a:hover{color:#38BDF8}
+.footer-social{
+  display:flex;justify-content:center;gap:12px;margin-bottom:24px;
+}
+.footer-social a{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.05);border:1px solid rgba(56,189,248,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:#64748B;font-size:16px;transition:all .3s;text-decoration:none;
+}
+.footer-social a:hover{
+  background:rgba(14,165,233,.1);border-color:rgba(56,189,248,.3);
+  color:#38BDF8;transform:translateY(-3px);
+}
+.footer-divider{height:1px;background:rgba(56,189,248,.08);max-width:600px;margin:0 auto 20px}
+.footer-copy{font-size:12px;color:#475569}
+.footer-copy span{color:#0EA5E9;font-weight:600}
+
+/* ===== SCROLL PROGRESS ===== */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,#0EA5E9,#8B5CF6,#EC4899);
+  z-index:9999;transition:width .1s;border-radius:0 3px 3px 0;
+  box-shadow:0 0 10px rgba(14,165,233,.5);
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top{
+  position:fixed;bottom:30px;right:30px;
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  border:none;color:#fff;font-size:20px;cursor:pointer;
+  z-index:90;opacity:0;transform:translateY(20px) scale(.8);
+  transition:all .4s;box-shadow:0 8px 30px rgba(14,165,233,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.back-to-top.show{opacity:1;transform:translateY(0) scale(1)}
+.back-to-top:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 12px 40px rgba(14,165,233,.4)}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(6,10,20,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;z-index:999;
+}
+.modal-overlay.show{display:flex}
+
+.modal-card{
+  background:rgba(15,23,42,.95);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(56,189,248,.15);
+  border-radius:24px;padding:36px 32px 28px;
+  width:100%;max-width:420px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(14,165,233,.05);
+  position:relative;animation:slideUp .4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.modal-close{
+  position:absolute;top:14px;right:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(56,189,248,.1);
+  font-size:18px;color:#64748B;cursor:pointer;transition:all .2s;
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{color:#EF4444;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.2)}
+
+.modal-header{text-align:center;margin-bottom:28px}
+.modal-header .modal-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:16px;box-shadow:0 8px 30px rgba(14,165,233,.2);
+}
+.modal-header .modal-icon i{font-size:26px;color:#fff}
+.modal-header h2{font-size:26px;font-weight:800;color:#F1F5F9}
+.modal-header p{font-size:13px;color:#64748B;margin-top:4px}
+
+.modal-form .field-group{margin-bottom:18px}
+.modal-form label{display:block;font-size:13px;font-weight:500;color:#94A3B8;margin-bottom:6px}
+.field-wrap{position:relative}
+.field-wrap i.fi{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;color:#475569;transition:color .25s;pointer-events:none;
+}
+.field-wrap input{
+  width:100%;padding:12px 42px 12px 42px;
+  font-family:'Poppins',sans-serif;font-size:14px;color:#F1F5F9;
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(56,189,248,.12);
+  border-radius:12px;outline:none;transition:all .3s;
+}
+.field-wrap input::placeholder{color:#475569}
+.field-wrap input:focus{border-color:#0EA5E9;background:rgba(14,165,233,.05);box-shadow:0 0 0 3px rgba(14,165,233,.1)}
+.field-wrap input:focus~i.fi{color:#0EA5E9}
+
+.eye-btn{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:#475569;font-size:14px;padding:2px;transition:color .2s;
+}
+.eye-btn:hover{color:#0EA5E9}
+
+.field-error{font-size:12px;color:#EF4444;margin-top:4px;display:none;align-items:center;gap:4px}
+.field-error i{font-size:11px}
+.field-group.has-error input{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.05)}
+.field-group.has-error .field-error{display:flex}
+
+.pw-strength{margin-top:8px}
+.pw-bars{display:flex;gap:4px;margin-bottom:4px}
+.pw-bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.08);transition:background .3s}
+.pw-bar.on.weak{background:#EF4444}
+.pw-bar.on.medium{background:#F59E0B}
+.pw-bar.on.strong{background:#10B981}
+.pw-label{font-size:11px;color:#64748B;transition:color .3s}
+.pw-label.weak{color:#EF4444}
+.pw-label.medium{color:#F59E0B}
+.pw-label.strong{color:#10B981}
+
+.modal-options{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:13px}
+.modal-options label{display:flex;align-items:center;gap:7px;color:#64748B;cursor:pointer;font-weight:400}
+.modal-options label input{accent-color:#0EA5E9;width:15px;height:15px;cursor:pointer}
+.modal-options a{color:#38BDF8;text-decoration:none;font-weight:500;transition:color .2s}
+.modal-options a:hover{color:#0EA5E9;text-decoration:underline}
+
+.terms-group{margin-bottom:20px}
+.terms-label{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#64748B;cursor:pointer}
+.terms-label input{accent-color:#0EA5E9;width:15px;height:15px;margin-top:2px;cursor:pointer;flex-shrink:0}
+.terms-label a{color:#38BDF8;text-decoration:none;font-weight:500}
+.terms-label a:hover{text-decoration:underline}
+.terms-error{font-size:12px;color:#EF4444;margin-top:4px;display:none}
+.terms-group.has-error .terms-error{display:block}
+
+.btn-submit{
+  width:100%;padding:13px;
+  font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  border:none;border-radius:12px;cursor:pointer;
+  transition:all .3s;position:relative;overflow:hidden;
+  box-shadow:0 8px 30px rgba(14,165,233,.2);
+}
+.btn-submit:hover{box-shadow:0 12px 40px rgba(14,165,233,.35);transform:translateY(-2px)}
+.btn-submit:active{transform:translateY(0) scale(.98)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-submit::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  transition:left .5s;
+}
+.btn-submit:hover::before{left:100%}
+.btn-submit .spinner{
+  display:none;width:20px;height:20px;
+  border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;
+  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.switch-link{text-align:center;font-size:13px;color:#64748B;margin-top:20px}
+.switch-link a{color:#38BDF8;text-decoration:none;font-weight:600;cursor:pointer;transition:color .2s}
+.switch-link a:hover{color:#0EA5E9;text-decoration:underline}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;top:24px;right:24px;
+  padding:14px 22px;border-radius:14px;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  z-index:99999;transform:translateX(130%);
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 12px 40px rgba(0,0,0,.3);backdrop-filter:blur(10px);
+}
+.toast.show{transform:translateX(0)}
+.toast.success{background:rgba(16,185,129,.95)}
+.toast.error{background:rgba(239,68,68,.95)}
+.toast.warning{background:rgba(245,158,11,.95)}
+.toast i{font-size:18px}
+
+/* ===== USER BADGE ===== */
+.user-badge{display:flex;align-items:center;gap:10px}
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#0EA5E9,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:13px;
+  border:2px solid rgba(14,165,233,.3);
+  box-shadow:0 4px 15px rgba(14,165,233,.2);
+}
+.btn-logout{
+  background:rgba(255,255,255,.05);border:1px solid rgba(56,189,248,.1);
+  color:#64748B;padding:6px 16px;border-radius:25px;
+  font-size:12px;font-family:inherit;cursor:pointer;
+  transition:all .25s;font-weight:500;
+}
+.btn-logout:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.2);color:#EF4444}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero-subtitle{margin:0 auto 36px}
+  .hero-buttons{justify-content:center}
+  .hero-stats-inline{justify-content:center}
+  .hero-image-side{max-width:600px;margin:0 auto}
+}
+@media(max-width:768px){
+  .navbar{flex-wrap:wrap}
+  .nav-logo-link{padding:10px 12px 10px 0;margin-right:8px;gap:8px;border-right:1px solid rgba(56,189,248,.1)}
+  .nav-logo-img{height:36px;width:36px}
+  .logo-main{font-size:16px}
+  .logo-sub{display:none}
+  .navbar a,.navbar .nav-btn,.dropdown .dropbtn{padding:12px 10px;font-size:13px}
+  .mySlides img{max-height:240px}
+  .modal-card{margin:16px;padding:28px 20px 22px}
+  .penyakit-card{flex-direction:column !important}
+  .penyakit-card:nth-child(even){flex-direction:column !important}
+  .penyakit-card-img-wrap{width:100%;min-height:200px}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .stat-number{font-size:28px}
+  th,td{padding:12px 16px;font-size:13px}
+  .hero-section{min-height:auto;padding:40px 20px}
+  .hero-stats-inline{gap:20px}
+}
+@media(max-width:600px){
+  .pakar-col{max-width:100%;flex:1 1 100%}
+  .stats-bar{grid-template-columns:1fr 1fr;gap:12px}
+  .stat-card{padding:18px 14px}
+  .table-wrapper{overflow-x:auto}
+  table{min-width:500px}
+  .hero-title{font-size:28px}
+  .hero-stat-num{font-size:22px}
+  .purpose-grid{grid-template-columns:1fr}
+  .cta-box{padding:40px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-particles" id="bgParticles"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="glow-orb orb3"></div>
+<div class="glow-orb orb4"></div>
+<div class="grid-overlay"></div>
+
+<div class="toast" id="toast">
+  <i class="fa fa-check-circle"></i>
+  <span id="toastMsg"></span>
+</div>
+
+<div id="mainContent">
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <div class="top-banner">
+    <h1>⚡ WASPADA TERKENA PENYAKIT DALAM — RUTIN PERIKSA DOKTER! ⚡</h1>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <a href="#home" class="nav-logo-link">
+      <img src="https://z-cdn-media.chatglm.cn/files/5ca76c9a-b4af-405c-8d23-a70e3396af9f.jpg?auth_key=1879611362-d70b302fed1541b28521b413765d89af-0-69f588e4d5ab7cdea02920d138e8695d" alt="Logo" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <span class="logo-main">Promkes</span>
+        <span class="logo-sub">Politeknik Negeri Jember</span>
+      </div>
+    </a>
+    <a href="#home"><i class="fa fa-home"></i> Home</a>
+    <div class="dropdown">
+      <button class="dropbtn"><i class="fa fa-list"></i> Kategori <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content" id="kategoriDropdown">
+        <a href="#penyakit1"><i class="fa fa-stethoscope"></i> Infeksi Saluran Pernapasan</a>
+        <a href="#penyakit2"><i class="fa fa-heartbeat"></i> Hipertensi</a>
+        <a href="#penyakit3"><i class="fa fa-tint"></i> Diabetes</a>
+        <a href="#penyakit4"><i class="fa fa-heart"></i> Kolesterol</a>
+        <a href="#penyakit5"><i class="fa fa-medkit"></i> Gangguan Hati, Lambung, & Empedu</a>
+        <a href="#penyakit6"><i class="fa fa-filter"></i> Kelainan Ginjal</a>
+        <a href="#penyakit7"><i class="fa fa-bug"></i> Penyakit Menular</a>
+        <a href="#penyakit8"><i class="fa fa-stethoscope"></i> Gangguan Tiroid</a>
+        <a href="#penyakit9"><i class="fa fa-tint"></i> Anemia & Kelainan Darah</a>
+        <a href="#penyakit10"><i class="fa fa-wheelchair"></i> Gangguan Muskuloskeletal</a>
+      </div>
+    </div>
+    <a href="#lengkap"><i class="fa fa-table"></i> Lengkap</a>
+    <div class="nav-spacer"></div>
+    <div id="navUserArea">
+      <button class="nav-btn" onclick="openModal('login')"><i class="fa fa-sign-in"></i> Login</button>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero-section">
+    <div class="floating-elements">
+      <i class="fa fa-heartbeat float-icon"></i>
+      <i class="fa fa-stethoscope float-icon"></i>
+      <i class="fa fa-medkit float-icon"></i>
+      <i class="fa fa-tint float-icon"></i>
+      <i class="fa fa-shield float-icon"></i>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-text-side">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Promosi Kesehatan 2026
+        </div>
+        <h1 class="hero-title">
+          Kenali <span class="gradient-text">Penyakit Dalam</span> Sebelum Terlambat
+        </h1>
+        <p class="hero-subtitle">
+          Edukasi kesehatan masyarakat untuk meningkatkan kesadaran terhadap gejala awal penyakit dalam, menyediakan informasi akurat dan tepercaya guna menangkal hoaks, serta mendorong gaya hidup sehat.
+        </p>
+        <div class="hero-buttons">
+          <a href="#kategori" class="btn-hero primary">
+            <i class="fa fa-search"></i> Jelajahi Penyakit
+          </a>
+          <a href="#pakar" class="btn-hero secondary">
+            <i class="fa fa-user-md"></i> Konsultasi Pakar
+          </a>
+        </div>
+        <div class="hero-stats-inline">
+          <div class="hero-stat-item">
+            <div class="hero-stat-num" data-target="10">0</div>
+            <div class="hero-stat-label">Jenis Penyakit</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num" data-target="5">0</div>
+            <div class="hero-stat-label">Pakar Kesehatan</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num" data-target="100">0</div>
+            <div class="hero-stat-label">% Terpercaya</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-side">
+        <div class="slideshow-container">
+          <div class="mySlides fade">
+            <img src="https://smkn2dps.sch.id/wp-content/uploads/2025/07/093552200_1598424078-Jangan-Keliru_-Ini-Penyakit-yang-Ditangani-Dokter-Penyakit-Dalam-shutterstock_1792879837.webp" alt="Dokter Penyakit Dalam">
+            <div class="slide-overlay"></div>
+          </div>
+          <div class="mySlides fade">
+            <img src="https://img.okezone.com/content/2023/08/29/483/2872897/kuman-tb-yang-masuk-dalam-tubuh-belum-tentu-sebabkan-penyakit-begini-penjelasan-dokter-LFsh4wkN7U.jpg" alt="Kesehatan">
+            <div class="slide-overlay"></div>
+          </div>
+          <div class="mySlides fade">
+            <img src="https://www.rsbudimedika.com/wp-content/uploads/2022/12/9.png" alt="Kesehatan 2">
+            <div class="slide-overlay"></div>
+          </div>
+        </div>
+        <div class="dot-container">
+          <span class="dot" onclick="currentSlide(1)"></span>
+          <span class="dot" onclick="currentSlide(2)"></span>
+          <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PURPOSE SECTION ===== -->
+  <section class="purpose-section" id="tujuan">
+    <div class="section-heading">
+      <div class="overline">Mengapa Kami Ada</div>
+      <h2><span class="emoji">💡</span> Tujuan Website Ini</h2>
+      <p>Kami hadir untuk memberikan informasi kesehatan yang benar dan bermanfaat bagi masyarakat Indonesia</p>
+    </div>
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="icon-wrap"><i class="fa fa-eye"></i></div>
+        <h3>Edukasi & Kesadaran</h3>
+        <p>Meningkatkan kesadaran masyarakat terhadap gejala awal penyakit dalam agar dapat ditangani sedini mungkin sebelum menjadi semakin parah.</p>
+      </div>
+      <div class="purpose-card">
+        <div class="icon-wrap"><i class="fa fa-shield"></i></div>
+        <h3>Informasi Terpercaya</h3>
+        <p>Menyediakan informasi yang akurat dan tepercaya mengenai berbagai jenis penyakit dalam dan penyebabnya guna menangkal hoaks yang beredar.</p>
+      </div>
+      <div class="purpose-card">
+        <div class="icon-wrap"><i class="fa fa-heartbeat"></i></div>
+        <h3>Gaya Hidup Sehat</h3>
+        <p>Mendorong tindakan pencegahan melalui gaya hidup sehat sekaligus mengarahkan pembaca kapan waktu yang tepat untuk memeriksakan diri ke dokter spesialis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa fa-stethoscope"></i></div>
+      <div class="stat-number" data-target="10">0</div>
+      <div class="stat-label">Jenis Penyakit Dalam</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa fa-user-md"></i></div>
+      <div class="stat-number" data-target="5">0</div>
+      <div class="stat-label">Pakar Kesehatan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa fa-hospital-o"></i></div>
+      <div class="stat-number" data-target="24">0</div>
+      <div class="stat-label">Jam Konsultasi</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa fa-shield"></i></div>
+      <div class="stat-number" data-target="100">0</div>
+      <div class="stat-label">% Info Terpercaya</div>
+    </div>
+  </div>
+
+  <!-- ===== PENYAKIT SECTION ===== -->
+  <section class="penyakit-section" id="kategori">
+    <div class="section-heading">
+      <div class="overline">Kategori Penyakit</div>
+      <h2><span class="emoji">🔬</span> 10 Jenis Penyakit Dokter Penyakit Dalam</h2>
+      <p>Spesialis penyakit dalam (internis) menangani berbagai kondisi pada organ dalam manusia</p>
+    </div>
+
+    <div class="penyakit-grid">
+      <div class="penyakit-card" id="penyakit1">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://img-cdn.medkomtek.com/vOKyeL1LOLkfonS52fr6iybweaU=/0x0/smart/filters:quality(75):strip_icc():format(webp)/article/jn2bH9A-haKgAb6cnsLc-/original/093552200_1598424078-Jangan-Keliru_-Ini-Penyakit-yang-Ditangani-Dokter-Penyakit-Dalam-shutterstock_1792879837.jpg" class="penyakit-card-img" alt="Infeksi Saluran Pernapasan">
+          <span class="img-number">1</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Infeksi Saluran Pernapasan</h3>
+          <p>Dibagi menjadi infeksi saluran pernapasan atas dan bawah. Contohnya tonsilitis (radang amandel), sinusitis, laringitis, hingga pneumonia. Gejalanya berupa hidung berair, tersumbat, batuk, dan bersin.
+            <a href="https://www.alodokter.com/infeksi-saluran-pernapasan" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit2">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.i0_nQTDTk-M3dDwnT32STAHaE7?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Hipertensi">
+          <span class="img-number">2</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Hipertensi</h3>
+          <p>Kondisi tekanan darah tinggi di mana tekanan sistolik ≥140 mmHg atau diastolik ≥90 mmHg. Hipertensi sering tanpa gejala namun berisiko tinggi menyebabkan komplikasi fatal seperti stroke dan serangan jantung.
+             <a href="https://www.alodokter.com/hipertensi" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit3">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.zODQmO-rdPOuqvF9X0eQXgHaEK?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Diabetes">
+          <span class="img-number">3</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Diabetes</h3>
+          <p>Penyakit akibat kekurangan atau kerusakan hormon insulin sehingga gula darah meningkat. Internis berperan dalam diagnosis, pemberian obat, pemantauan kondisi, serta saran modifikasi gaya hidup pasien.
+             <a href="https://www.alodokter.com/diabetes" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit4">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.hri5U1osgGvo1cJuyx0BsgHaEK?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Kolesterol">
+          <span class="img-number">4</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Kolesterol</h3>
+          <p>Kadar kolesterol total dan LDL yang tinggi, serta trigliserida tinggi dan HDL rendah dapat memicu penyakit kardiovaskular. Penanganan meliputi edukasi, resep obat, hingga pengawasan tindak lanjut.
+             <a href="https://www.alodokter.com/kolesterol" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit5">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://www.sekolahan.co.id/wp-content/uploads/2019/01/Kantung-Empedu.jpg" class="penyakit-card-img" alt="Gangguan Hati">
+          <span class="img-number">5</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Gangguan Hati, Lambung, & Kandung Empedu</h3>
+          <p>Mencakup kista hati, hepatitis, sirosis, tukak lambung, hernia, gastritis, dan refluks empedu. Internis memberikan terapi obat, saran diet, hingga merujuk bedah jika diperlukan.
+             <a href="https://www.msdmanuals.com/id/home/gangguan-hati-dan-kandung-empedu/gangguan-kantung-empedu-dan-saluran-empedu/kolesistitis" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit6">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.FTXVBA6hBbiwAY99FJXoVwHaEK?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Kelainan Ginjal">
+          <span class="img-number">6</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Kelainan Ginjal</h3>
+          <p>Gangguan fungsi ginjal seperti radang ginjal, batu ginjal, kista, infeksi saluran kemih, serta gagal ginjal akut dan kronis. Diagnosis dilakukan melalui anamnesis, pemeriksaan fisik, dan tes laboratorium.
+             <a href="https://www.alodokter.com/macam-macam-penyakit-ginjal-yang-perlu-diwaspadai" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit7">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.yia6pYffVz3nRPawpeBapwHaE8?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Penyakit Menular">
+          <span class="img-number">7</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Penyakit Menular</h3>
+          <p>Menangani infeksi yang menular antar individu seperti diare, hepatitis, penyakit parasit, brucellosis, influenza, HIV, dan penyakit menular seksual melalui pemeriksaan diagnostik.
+             <a href="https://hellosehat.com/infeksi/penyakit-menular/" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit8">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.OagEQs6gXccfwzk6XNTmVwHaEJ?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Gangguan Tiroid">
+          <span class="img-number">8</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Gangguan Tiroid</h3>
+          <p>Gangguan pada organ yang mengatur metabolisme tubuh. Contohnya tiroiditis, gondok, hipertiroidisme, hipotiroid, hingga gangguan autoimun yang mengganggu produksi hormon.
+             <a href="https://www.alodokter.com/penyakit-tiroid" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit9">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.NOudoFDQXeeWIKd0i2_njAHaEK?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Anemia">
+          <span class="img-number">9</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Anemia & Kelainan Darah</h3>
+          <p>Subspesialis hematologi yang menangani masalah seperti kekurangan sel darah merah (anemia), leukimia, polisitemia vera, dan multipel myeloma melalui serangkaian tes darah.
+             <a href="https://www.alodokter.com/anemia" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="penyakit-card" id="penyakit10">
+        <div class="penyakit-card-img-wrap">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.H2bIc6IQ_037qvdtZ6QaWgHaE8?pid=Api&P=0&h=180" class="penyakit-card-img" alt="Gangguan Muskuloskeletal">
+          <span class="img-number">10</span>
+        </div>
+        <div class="penyakit-card-body">
+          <h3>Gangguan Muskuloskeletal</h3>
+          <p>Gangguan pada otot, tulang, dan sendi seperti osteoarthritis (radang sendi), osteoporosis (pengapuran tulang), rheumatoid arthritis, dan spondyloarthritis.
+             <a href="https://www.siloamhospitals.com/informasi-siloam/artikel/mengenal-gangguan-muskuloskeletal" target="_blank">Selengkapnya</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TABEL SECTION ===== -->
+  <section class="tabel-section" id="lengkap">
+    <div class="section-heading">
+      <div class="overline">Referensi Data</div>
+      <h2><span class="emoji">📋</span> Data Lengkap Penyakit Dalam</h2>
+      <p>Ringkasan informasi seluruh jenis penyakit yang ditangani oleh dokter spesialis penyakit dalam</p>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Jenis Penyakit</th>
+            <th>Keterangan Singkat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Infeksi Saluran Pernapasan</td><td>Infeksi pada saluran napas seperti batuk, pneumonia, dan TBC.</td></tr>
+          <tr><td>2</td><td>Hipertensi</td><td>Tekanan darah tinggi yang dapat menyebabkan komplikasi jantung dan stroke.</td></tr>
+          <tr><td>3</td><td>Diabetes</td><td>Penyakit akibat kadar gula darah tinggi.</td></tr>
+          <tr><td>4</td><td>Kolesterol Tinggi</td><td>Kadar lemak dalam darah yang berlebihan.</td></tr>
+          <tr><td>5</td><td>Gangguan Hati, Lambung, dan Kandung Empedu</td><td>Seperti hepatitis, maag, dan batu empedu.</td></tr>
+          <tr><td>6</td><td>Kelainan Ginjal</td><td>Gangguan fungsi ginjal seperti gagal ginjal.</td></tr>
+          <tr><td>7</td><td>Penyakit Menular</td><td>Penyakit yang dapat menular antar individu.</td></tr>
+          <tr><td>8</td><td>Gangguan Tiroid</td><td>Gangguan hormon tiroid seperti hipertiroid dan hipotiroid.</td></tr>
+          <tr><td>9</td><td>Anemia dan Kelainan Darah</td><td>Kekurangan sel darah merah atau gangguan darah lainnya.</td></tr>
+          <tr><td>10</td><td>Gangguan Muskuloskeletal</td><td>Gangguan pada otot, tulang, dan sendi.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section">
+    <div class="cta-box">
+      <h2>🩺 Jangan Tunda, Cek Kesehatanmu Sekarang!</h2>
+      <p>Deteksi dini penyakit dalam dapat menyelamatkan nyawa. Konsultasikan keluhan kesehatan Anda dengan dokter spesialis penyakit dalam terdekat.</p>
+      <a href="#pakar" class="btn-hero primary">
+        <i class="fa fa-user-md"></i> Hubungi Pakar Kami
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== PAKAR SECTION ===== -->
+  <section class="pakar-section" id="pakar">
+    <div class="section-heading">
+      <div class="overline">Tim Profesional</div>
+      <h2><span class="emoji">👨‍⚕️</span> Pakar Promosi Kesehatan</h2>
+      <p>Tim pakar kami siap membantu Anda dengan informasi dan konsultasi kesehatan terpercaya</p>
+    </div>
+    <div class="pakar-row">
+      <div class="pakar-col"><div class="pakar-card"><div class="pakar-avatar">OD</div><h3>OVY DELITA FITRI PERMATA</h3><p>Pakar Edukasi Kesehatan</p><a href="https://instagram.com/" target="_blank"><i class="fa fa-instagram"></i> Instagram</a></div></div>
+      <div class="pakar-col"><div class="pakar-card"><div class="pakar-avatar">AR</div><h3>ANASTASYA RAMADHANI</h3><p>Spesialis Gizi</p><a href="https://instagram.com/" target="_blank"><i class="fa fa-instagram"></i> Instagram</a></div></div>
+      <div class="pakar-col"><div class="pakar-card"><div class="pakar-avatar">AC</div><h3>AURA CHELSY BERLIAN</h3><p>Penyuluh Kesehatan</p><a href="https://instagram.com/" target="_blank"><i class="fa fa-instagram"></i> Instagram</a></div></div>
+      <div class="pakar-col"><div class="pakar-card"><div class="pakar-avatar">AH</div><h3>ARIL HARDIANSYAH</h3><p>Konsultan Medis</p><a href="https://instagram.com/" target="_blank"><i class="fa fa-instagram"></i> Instagram</a></div></div>
+      <div class="pakar-col"><div class="pakar-card"><div class="pakar-avatar">RH</div><h3>RIZA HIBATUL WAFIRAH</h3><p>Konsultan Penyakit Dalam</p><a href="https://www.instagram.com/rizawafirah20?igsh=MWRieG16NGs1bjdzMw==" target="_blank"><i class="fa fa-instagram"></i> Instagram</a></div></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <svg class="footer-wave" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 60L48 55C96 50 192 40 288 42C384 44 480 58 576 65C672 72 768 72 864 65C960 58 1056 44 1152 42C1248 40 1344 50 1392 55L1440 60V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0V60Z" fill="#060A14"/>
+    </svg>
+    <div class="footer-content">
+      <div class="footer-logo-row">
+        <img src="https://z-cdn-media.chatglm.cn/files/5ca76c9a-b4af-405c-8d23-a70e3396af9f.jpg?auth_key=1879611362-d70b302fed1541b28521b413765d89af-0-69f588e4d5ab7cdea02920d138e8695d" alt="Logo" class="footer-logo-img">
+        <div class="footer-brand">
+          <div class="f-name">Promkes</div>
+          <div class="f-sub">Politeknik Negeri Jember</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#lengkap">Data Lengkap</a>
+        <a href="#pakar">Pakar</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+        <a href="#" title="Facebook"><i class="fa fa-facebook"></i></a>
+        <a href="#" title="Youtube"><i class="fa fa-youtube-play"></i></a>
+        <a href="#" title="Twitter"><i class="fa fa-twitter"></i></a>
+      </div>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">&copy; 2026 <span>Promosi Kesehatan</span> — Politeknik Negeri Jember. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ===== MODAL LOGIN ===== -->
+<div class="modal-overlay" id="modalLogin">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('modalLogin')">&times;</button>
+    <div class="modal-header">
+      <div class="modal-icon"><i class="fa fa-lock"></i></div>
+      <h2>Selamat Datang</h2>
+      <p>Silakan login terlebih dahulu untuk mengakses konten</p>
+    </div>
+    <form class="modal-form" id="loginForm" onsubmit="return handleLogin(event)">
+      <div class="field-group" id="lgEmailGroup">
+        <label for="lgEmail">Email</label>
+        <div class="field-wrap">
+          <i class="fa fa-envelope fi"></i>
+          <input type="email" id="lgEmail" placeholder="contoh@email.com">
+        </div>
+        <div class="field-error" id="lgEmailErr"><i class="fa fa-exclamation-circle"></i><span>Email tidak valid</span></div>
+      </div>
+      <div class="field-group" id="lgPwdGroup">
+        <label for="lgPwd">Password</label>
+        <div class="field-wrap">
+          <i class="fa fa-lock fi"></i>
+          <input type="password" id="lgPwd" placeholder="Masukkan password">
+          <button type="button" class="eye-btn" onclick="toggleEye('lgPwd',this)"><i class="fa fa-eye"></i></button>
+        </div>
+        <div class="field-error" id="lgPwdErr"><i class="fa fa-exclamation-circle"></i><span>Password minimal 6 karakter</span></div>
+      </div>
+      <div class="modal-options">
+        <label><input type="checkbox" id="lgRemember"> Ingat saya</label>
+        <a href="#" onclick="showToast('Fitur reset password segera tersedia','warning');return false;">Lupa password?</a>
+      </div>
+      <button type="submit" class="btn-submit" id="btnLogin">
+        <span id="loginBtnText">Login</span>
+        <div class="spinner" id="loginSpinner"></div>
+      </button>
+    </form>
+    <div class="switch-link">Belum punya akun? <a onclick="switchModal('modalLogin','modalRegister')">Register</a></div>
+  </div>
+</div>
+
+<!-- ===== MODAL REGISTER ===== -->
+<div class="modal-overlay" id="modalRegister">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('modalRegister')">&times;</button>
+    <div class="modal-header">
+      <div class="modal-icon"><i class="fa fa-user-plus"></i></div>
+      <h2>Register</h2>
+      <p>Buat akun baru untuk memulai</p>
+    </div>
+    <form class="modal-form" id="registerForm" onsubmit="return handleRegister(event)">
+      <div class="field-group" id="rgNameGroup">
+        <label for="rgName">Nama</label>
+        <div class="field-wrap">
+          <i class="fa fa-user fi"></i>
+          <input type="text" id="rgName" placeholder="Nama lengkap Anda">
+        </div>
+        <div class="field-error" id="rgNameErr"><i class="fa fa-exclamation-circle"></i><span>Nama wajib diisi</span></div>
+      </div>
+      <div class="field-group" id="rgEmailGroup">
+        <label for="rgEmail">Email</label>
+        <div class="field-wrap">
+          <i class="fa fa-envelope fi"></i>
+          <input type="email" id="rgEmail" placeholder="contoh@email.com">
+        </div>
+        <div class="field-error" id="rgEmailErr"><i class="fa fa-exclamation-circle"></i><span>Email tidak valid</span></div>
+      </div>
+      <div class="field-group" id="rgPwdGroup">
+        <label for="rgPwd">Password</label>
+        <div class="field-wrap">
+          <i class="fa fa-lock fi"></i>
+          <input type="password" id="rgPwd" placeholder="Minimal 6 karakter" oninput="updateStrength(this.value)">
+          <button type="button" class="eye-btn" onclick="toggleEye('rgPwd',this)"><i class="fa fa-eye"></i></button>
+        </div>
+        <div class="pw-strength" id="pwStrengthBox" style="display:none">
+          <div class="pw-bars">
+            <div class="pw-bar" id="pwBar1"></div>
+            <div class="pw-bar" id="pwBar2"></div>
+            <div class="pw-bar" id="pwBar3"></div>
+            <div class="pw-bar" id="pwBar4"></div>
+          </div>
+          <span class="pw-label" id="pwLabel">Lemah</span>
+        </div>
+        <div class="field-error" id="rgPwdErr"><i class="fa fa-exclamation-circle"></i><span>Password minimal 6 karakter</span></div>
+      </div>
+      <div class="field-group" id="rgConfGroup">
+        <label for="rgConf">Konfirmasi Password</label>
+        <div class="field-wrap">
+          <i class="fa fa-lock fi"></i>
+          <input type="password" id="rgConf" placeholder="Ulangi password">
+          <button type="button" class="eye-btn" onclick="toggleEye('rgConf',this)"><i class="fa fa-eye"></i></button>
+        </div>
+        <div class="field-error" id="rgConfErr"><i class="fa fa-exclamation-circle"></i><span>Password tidak cocok</span></div>
+      </div>
+      <div class="terms-group" id="rgTermsGroup">
+        <label class="terms-label">
+          <input type="checkbox" id="rgTerms">
+          <span>Saya menyetujui <a href="#">Syarat &amp; Ketentuan</a> yang berlaku</span>
+        </label>
+        <div class="terms-error" id="rgTermsErr">Anda harus menyetujui syarat &amp; ketentuan</div>
+      </div>
+      <button type="submit" class="btn-submit" id="btnRegister">
+        <span id="regBtnText">Register</span>
+        <div class="spinner" id="regSpinner"></div>
+      </button>
+    </form>
+    <div class="switch-link">Sudah punya akun? <a onclick="switchModal('modalRegister','modalLogin')">Login</a></div>
+  </div>
+</div>
+
+<script>
+// ===== LOCK / UNLOCK =====
+let isLocked = false;
+function lockWebsite(){
+  isLocked=true;
+  document.getElementById('mainContent').classList.add('locked-blur');
+  openModal('login');
+  document.querySelectorAll('.modal-close').forEach(function(b){b.style.display='none'});
+}
+function unlockWebsite(){
+  isLocked=false;
+  document.getElementById('mainContent').classList.remove('locked-blur');
+  document.querySelectorAll('.modal-close').forEach(function(b){b.style.display=''});
+}
+
+// ===== PARTICLES =====
+(function(){
+  var c=document.getElementById('bgParticles');
+  var colors=['rgba(14,165,233,.3)','rgba(139,92,246,.2)','rgba(56,189,248,.2)','rgba(236,72,153,.15)','rgba(16,185,129,.15)'];
+  for(var i=0;i<40;i++){
+    var p=document.createElement('div');p.className='particle';
+    var s=Math.random()*5+2;
+    p.style.width=s+'px';p.style.height=s+'px';
+    p.style.left=Math.random()*100+'%';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration=(Math.random()*18+12)+'s';
+    p.style.animationDelay=(Math.random()*18)+'s';
+    c.appendChild(p);
+  }
+})();
+
+// ===== SCROLL EFFECTS =====
+window.addEventListener('scroll',function(){
+  if(isLocked)return;
+  var h=document.documentElement;
+  var pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('scrollProgress').style.width=pct+'%';
+  var btn=document.getElementById('backToTop');
+  if(h.scrollTop>400)btn.classList.add('show');else btn.classList.remove('show');
+});
+
+// ===== INTERSECTION OBSERVER =====
+(function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('revealed');
+        var delay=e.target.dataset.delay||0;
+        e.target.style.transitionDelay=delay+'s';
+      }
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+
+  document.querySelectorAll('.penyakit-card,.pakar-card,.table-wrapper,.purpose-card,.section-heading').forEach(function(el,i){
+    el.dataset.delay=(i%5)*0.1;
+    obs.observe(el);
+  });
+})();
+
+// ===== COUNTER ANIMATION =====
+(function(){
+  var counted=false;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&!counted){
+        counted=true;
+        document.querySelectorAll('.stat-number,[data-target]').forEach(function(el){
+          var t=parseInt(el.getAttribute('data-target'));
+          if(isNaN(t))return;
+          var dur=2000,st=null;
+          function anim(now){
+            if(!st)st=now;
+            var p=Math.min((now-st)/dur,1);
+            var eased=1-Math.pow(1-p,3);
+            el.textContent=Math.floor(eased*t);
+            if(p<1)requestAnimationFrame(anim);
+            else el.textContent=t+(t===100?'%':'+');
+          }
+          requestAnimationFrame(anim);
+        });
+      }
+    });
+  },{threshold:.3});
+  var sb=document.querySelector('.stats-bar');
+  if(sb)obs.observe(sb);
+  var hs=document.querySelector('.hero-stats-inline');
+  if(hs)obs.observe(hs);
+})();
+
+// ===== TOAST =====
+function showToast(msg,type){
+  type=type||'success';
+  var t=document.getElementById('toast');
+  var icons={success:'fa-check-circle',error:'fa-times-circle',warning:'fa-exclamation-triangle'};
+  t.querySelector('i').className='fa '+(icons[type]||'fa-check-circle');
+  document.getElementById('toastMsg').textContent=msg;
+  t.className='toast '+type;
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(function(){t.classList.remove('show')},3500);
+}
+
+// ===== TOGGLE EYE =====
+function toggleEye(id,btn){
+  var inp=document.getElementById(id);
+  var h=inp.type==='password';
+  inp.type=h?'text':'password';
+  btn.querySelector('i').className=h?'fa fa-eye-slash':'fa fa-eye';
+}
+
+function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+
+// ===== MODAL =====
+function openModal(type){
+  var id=type==='login'?'modalLogin':'modalRegister';
+  document.getElementById(id).classList.add('show');
+}
+function closeModal(id){
+  if(isLocked)return;
+  document.getElementById(id).classList.remove('show');
+}
+function switchModal(fromId,toId){
+  document.getElementById(fromId).classList.remove('show');
+  setTimeout(function(){
+    var type=toId==='modalLogin'?'login':'register';
+    openModal(type);
+    if(isLocked)document.querySelectorAll('.modal-close').forEach(function(b){b.style.display='none'});
+  },200);
+}
+document.querySelectorAll('.modal-overlay').forEach(function(o){
+  o.addEventListener('click',function(e){if(e.target===o&&!isLocked)o.classList.remove('show')});
+});
+
+['lgEmail','lgPwd'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){this.closest('.field-group').classList.remove('has-error')});
+});
+['rgName','rgEmail','rgPwd','rgConf'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){this.closest('.field-group').classList.remove('has-error')});
+});
+document.getElementById('rgTerms').addEventListener('change',function(){
+  document.getElementById('rgTermsGroup').classList.remove('has-error');
+});
+
+// ===== PASSWORD STRENGTH =====
+function updateStrength(pw){
+  var box=document.getElementById('pwStrengthBox');
+  if(!pw){box.style.display='none';return}
+  box.style.display='block';
+  var sc=0;
+  if(pw.length>=6)sc++;if(pw.length>=10)sc++;
+  if(/[A-Z]/.test(pw)&&/[a-z]/.test(pw))sc++;
+  if(/\d/.test(pw))sc++;if(/[^A-Za-z0-9]/.test(pw))sc++;
+  var level,label,active;
+  if(sc>=4){level='strong';label='Kuat';active=4}
+  else if(sc>=3){level='medium';label='Sedang';active=3}
+  else if(sc>=2){level='medium';label='Cukup';active=2}
+  else{level='weak';label='Lemah';active=1}
+  for(var i=1;i<=4;i++){
+    var bar=document.getElementById('pwBar'+i);
+    bar.className='pw-bar';if(i<=active)bar.classList.add('on',level);
+  }
+  var lbl=document.getElementById('pwLabel');
+  lbl.className='pw-label '+level;lbl.textContent=label;
+}
+
+// ===== LOGIN HANDLER =====
+function handleLogin(e){
+  e.preventDefault();
+  var email=document.getElementById('lgEmail').value.trim();
+  var pwd=document.getElementById('lgPwd').value;
+  var hasErr=false;
+  if(!email||!isValidEmail(email)){
+    document.getElementById('lgEmailGroup').classList.add('has-error');
+    document.getElementById('lgEmailErr').querySelector('span').textContent=!email?'Email wajib diisi':'Format email tidak valid';
+    hasErr=true;
+  }
+  if(!pwd||pwd.length<6){
+    document.getElementById('lgPwdGroup').classList.add('has-error');
+    document.getElementById('lgPwdErr').querySelector('span').textContent=!pwd?'Password wajib diisi':'Password minimal 6 karakter';
+    hasErr=true;
+  }
+  if(hasErr)return false;
+  var btn=document.getElementById('btnLogin');
+  btn.disabled=true;
+  document.getElementById('loginBtnText').style.display='none';
+  document.getElementById('loginSpinner').style.display='block';
+  fetch('login.php',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:email,password:pwd})
+  })
+  .then(function(r){return r.json()})
+  .then(function(d){
+    btn.disabled=false;
+    document.getElementById('loginBtnText').style.display='inline';
+    document.getElementById('loginSpinner').style.display='none';
+    if(d.status==='success'){
+      if(document.getElementById('lgRemember').checked)localStorage.setItem('loggedInUser',JSON.stringify(d.user));
+      else sessionStorage.setItem('loggedInUser',JSON.stringify(d.user));
+      closeModal('modalLogin');unlockWebsite();
+      document.getElementById('loginForm').reset();
+      showToast('Selamat datang, '+d.user.nama+'!','success');
+      updateNavUser(d.user);
+    }else{showToast(d.message,'error')}
+  })
+  .catch(function(){
+    btn.disabled=false;
+    document.getElementById('loginBtnText').style.display='inline';
+    document.getElementById('loginSpinner').style.display='none';
+    showToast('Gagal terhubung ke server','error');
+  });
+  return false;
+}
+
+// ===== REGISTER HANDLER =====
+function handleRegister(e){
+  e.preventDefault();
+  var nama=document.getElementById('rgName').value.trim();
+  var email=document.getElementById('rgEmail').value.trim();
+  var pwd=document.getElementById('rgPwd').value;
+  var conf=document.getElementById('rgConf').value;
+  var terms=document.getElementById('rgTerms').checked;
+  var hasErr=false;
+  if(!nama||nama.length<2){
+    document.getElementById('rgNameGroup').classList.add('has-error');
+    document.getElementById('rgNameErr').querySelector('span').textContent=!nama?'Nama wajib diisi':'Nama minimal 2 karakter';
+    hasErr=true;
+  }
+  if(!email||!isValidEmail(email)){
+    document.getElementById('rgEmailGroup').classList.add('has-error');
+    document.getElementById('rgEmailErr').querySelector('span').textContent=!email?'Email wajib diisi':'Format email tidak valid';
+    hasErr=true;
+  }
+  if(!pwd||pwd.length<6){
+    document.getElementById('rgPwdGroup').classList.add('has-error');
+    document.getElementById('rgPwdErr').querySelector('span').textContent=!pwd?'Password wajib diisi':'Password minimal 6 karakter';
+    hasErr=true;
+  }
+  if(!conf){
+    document.getElementById('rgConfGroup').classList.add('has-error');
+    document.getElementById('rgConfErr').querySelector('span').textContent='Konfirmasi password wajib diisi';
+    hasErr=true;
+  }else if(conf!==pwd){
+    document.getElementById('rgConfGroup').classList.add('has-error');
+    document.getElementById('rgConfErr').querySelector('span').textContent='Password tidak cocok';
+    hasErr=true;
+  }
+  if(!terms){document.getElementById('rgTermsGroup').classList.add('has-error');hasErr=true}
+  if(hasErr)return false;
+  var btn=document.getElementById('btnRegister');
+  btn.disabled=true;
+  document.getElementById('regBtnText').style.display='none';
+  document.getElementById('regSpinner').style.display='block';
+  fetch('register.php',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({nama:nama,email:email,password:pwd})
+  })
+  .then(function(r){return r.json()})
+  .then(function(d){
+    btn.disabled=false;
+    document.getElementById('regBtnText').style.display='inline';
+    document.getElementById('regSpinner').style.display='none';
+    if(d.status==='success'){
+      closeModal('modalRegister');
+      document.getElementById('registerForm').reset();
+      document.getElementById('pwStrengthBox').style.display='none';
+      showToast('Registrasi berhasil! Silakan login.','success');
+      setTimeout(function(){openModal('login')},600);
+    }else{
+      showToast(d.message,'error');
+      if(d.message.indexOf('sudah terdaftar')!==-1){
+        document.getElementById('rgEmailGroup').classList.add('has-error');
+        document.getElementById('rgEmailErr').querySelector('span').textContent='Email sudah terdaftar';
+      }
+    }
+  })
+  .catch(function(){
+    btn.disabled=false;
+    document.getElementById('regBtnText').style.display='inline';
+    document.getElementById('regSpinner').style.display='none';
+    showToast('Gagal terhubung ke server','error');
+  });
+  return false;
+}
+
+// ===== NAV USER =====
+function updateNavUser(user){
+  var area=document.getElementById('navUserArea');
+  if(user){
+    var initials=user.nama.split(' ').map(function(w){return w[0]}).join('').toUpperCase().substring(0,2);
+    area.innerHTML=
+      '<div class="user-badge">'+
+        '<div class="user-avatar">'+initials+'</div>'+
+        '<span style="color:#E2E8F0;font-weight:600;font-size:13px">'+user.nama+'</span>'+
+        '<button class="btn-logout" onclick="doLogout()"><i class="fa fa-sign-out"></i> Keluar</button>'+
+      '</div>';
+  }else{
+    area.innerHTML='<button class="nav-btn" onclick="openModal(\'login\')"><i class="fa fa-sign-in"></i> Login</button>';
+  }
+}
+function doLogout(){
+  localStorage.removeItem('loggedInUser');sessionStorage.removeItem('loggedInUser');
+  updateNavUser(null);lockWebsite();showToast('Anda telah keluar','warning');
+}
+
+// ===== INIT AUTH =====
+(function(){
+  var saved=localStorage.getItem('loggedInUser')||sessionStorage.getItem('loggedInUser');
+  if(saved){try{updateNavUser(JSON.parse(saved));unlockWebsite()}catch(e){lockWebsite()}}
+  else{lockWebsite()}
+})();
+
+// ===== SLIDESHOW =====
+var slideIndex=0;
+var slides=document.getElementsByClassName('mySlides');
+var dots=document.getElementsByClassName('dot');
+function showSlides(){
+  for(var i=0;i<slides.length;i++)slides[i].style.display='none';
+  slideIndex++;if(slideIndex>slides.length)slideIndex=1;
+  for(var i=0;i<dots.length;i++)dots[i].className=dots[i].className.replace(' active','');
+  slides[slideIndex-1].style.display='block';
+  slides[slideIndex-1].style.animation='fadeSlide .8s ease';
+  dots[slideIndex-1].className+=' active';
+}
+showSlides();setInterval(showSlides,4000);
+function currentSlide(n){slideIndex=n-1;showSlides()}
+
+// ===== DROPDOWN CLOSE ON CLICK =====
+document.querySelectorAll('#kategoriDropdown a').forEach(function(link){
+  link.addEventListener('click',function(){
+    var dd=this.closest('.dropdown');
+    if(dd){var c=dd.querySelector('.dropdown-content');if(c)c.style.display='none';
+    setTimeout(function(){if(c)c.style.display=''},300)}
+  });
+});
+
+// ===== TILT EFFECT ON PENYAKIT CARDS =====
+document.querySelectorAll('.penyakit-card').forEach(function(card){
+  card.addEventListener('mousemove',function(e){
+    var r=card.getBoundingClientRect();
+    var x=e.clientX-r.left,y=e.clientY-r.top;
+    var cx=r.width/2,cy=r.height/2;
+    var rx=(y-cy)/35,ry=(cx-x)/35;
+    card.style.transform='perspective(1000px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-8px) scale(1.01)';
+  });
+  card.addEventListener('mouseleave',function(){card.style.transform=''});
+});
+
+// ===== CURSOR GLOW =====
+(function(){
+  var g=document.createElement('div');
+  g.style.cssText='position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.04) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out;';
+  document.body.appendChild(g);
+  document.addEventListener('mousemove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+})();
+
+// ===== SMOOTH SECTION REVEAL ON SCROLL =====
+(function(){
+  var style=document.createElement('style');
+  style.textContent='@keyframes fadeSlide{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}';
+  document.head.appendChild(style);
+})();
+</script>
+</body>
+</html>
